@@ -12,6 +12,10 @@ https://docs.djangoproject.com/en/4.1/ref/settings/
 import os
 from pathlib import Path
 from twilio.rest import Client
+from dotenv import load_env
+
+load_env()
+
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
@@ -20,7 +24,6 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 # See https://docs.djangoproject.com/en/4.1/howto/deployment/checklist/
 
 # SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = "django-insecure-=%&bd$n=wxo27brvaoaer@z9k$=874@0h+1_bb751azxdfe#@!"
 
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
@@ -133,11 +136,8 @@ DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 
 AUTH_USER_MODEL='AMS.CustomeUser'
 
-TWILIO_ACCOUNT_SID = 'ACa1d79f7b530e58cbfdb3111f02a4eea6'
-TWILIO_AUTH_TOKEN = '8b00647f4969217a01d55d073b502e1d'
-TWILIO_FROM_NUMBER = '+15075194764'
-
+TWILIO_ACCOUNT_SID = ""
+TWILIO_AUTH_TOKEN = ""
 
 twilio_client = Client(TWILIO_ACCOUNT_SID, TWILIO_AUTH_TOKEN)
 
-# +15075194764 twilio number
